@@ -1,0 +1,19 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Uploads (keep .gitkeep)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# OS
+Thumbs.db

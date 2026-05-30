@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}注册 - 交互式数据分析系统{% endblock %}
+
+{% block extra_css %}
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 28px;
+}
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+}
+.register-card .card-body {
+    padding: 34px 30px;
+}
+.register-card::before {
+    content: "";
+    position: absolute;
+    inset: -10px 20px auto;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(15, 118, 110, 0.5), rgba(15, 118, 110, 0.1));
+}
+.register-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--color-gray-800);
+}
+.register-card .register-subtitle {
+    text-align: center;
+    color: var(--color-gray-600);
+    font-size: 0.9rem;
+    margin-bottom: 26px;
+    line-height: 1.65;
+}
+.form-hint {
+    font-size: 0.78rem;
+    color: var(--color-gray-500);
+    margin-top: 5px;
+}
+.form-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--color-gray-600);
+}
+.form-footer a {
+    font-weight: 600;
+}
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card card">
+        <div class="card-body">
+            <h2>📝 用户注册</h2>
+            <p class="register-subtitle">创建一个新账号来体验数据分析功能</p>
+
+            <form method="POST" action="/auth/register">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名" required autofocus minlength="3">
+                    <p class="form-hint">至少3位，仅支持字母、数字和下划线</p>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required minlength="6">
+                    <p class="form-hint">至少6位字符</p>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">确认密码</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="请再次输入密码" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">注 册</button>
+            </form>
+
+            <p class="form-footer">
+                已有账号？<a href="/auth/login">立即登录</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
